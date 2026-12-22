@@ -27,6 +27,8 @@ implementation and does not implement or control radio procedures.
 - [Continuous integration](#continuous-integration)
 - [Presenter deck](#presenter-deck)
 - [Implementation status](#implementation-status)
+- [Disclaimer](#disclaimer)
+- [License](#license)
 
 ## Viavi in IMC 2026: Showcased
 Layer 2 (Data Link / MAC Layer) AI Models for L1/L2 Triggered Mobility (LTM) Optimization: 
@@ -335,3 +337,31 @@ they stay unticked. This is what the synthetic experiment covers:
 | CU state machine, circuit breaker, shadow/canary/rollback | Not implemented |
 | F1/Xn, MAC, UPC, and L1 integration; beams and TA | Out of scope |
 | Live KPIs, field validation, reviews, and approvals | Need a real deployment and its owners |
+
+## Disclaimer
+
+- **Experimental use only.** This project is for research and education. It
+  is not intended for production networks or safety-critical systems.
+- **Not a 3GPP implementation.** It is not a 3GPP specification or product,
+  and it is not endorsed by 3GPP. It does not control any radio procedure.
+- **Synthetic data only.** The data, labels, thresholds, and results are
+  illustrative. They are not evidence of real handover or network performance.
+- **Advisory output only.** Check any recommendation independently before
+  relying on it.
+- **Third-party material.** The documents in `standards/references/`, and any
+  company names and trademarks mentioned here, belong to their respective
+  owners. For normative requirements, use the official 3GPP publications.
+- **No warranty.** The software is provided without warranty, as set out in
+  sections 15 and 16 of the [license](LICENSE).
+
+## License
+
+This project's code and documentation are licensed under the
+[GNU General Public License v3.0](LICENSE). In short, you may use, study,
+modify, and share them; if you distribute the project or a modified version,
+you must do so under the same license and make the source code available. The
+[LICENSE](LICENSE) file has the full terms and takes precedence over this
+summary.
+
+The third-party documents in `standards/references/` are not covered by this
+license and remain under their owners' terms.
