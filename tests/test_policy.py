@@ -109,6 +109,47 @@ class CandidatePolicyTests(unittest.TestCase):
         self.assertEqual(result.ranked_candidates, ())
         self.assertEqual(result.selected_cells, ("B",))
 
+    def test_values_exactly_on_a_limit_are_accepted(self) -> None:
+        # Binary fractions, so that every comparison is exact.
+        config = PolicyConfig(
+            high_confidence=0.75,
+            low_confidence=0.5,
+            max_target_load=0.5,
+            baseline_margin_db=4.0,
+        )
+
+        class Fixed:
+            def __init__(self, score: float) -> None:
+                self.score = score
+
+            def predict_probability(self, features: MobilityFeatures) -> float:
+                return self.score
+
+        at_cap = cell("B", 4.0, load=0.5)
+        high = decide(at_cap, model=Fixed(0.875), config=config)
+        self.assertIs(high.mode, DecisionMode.TOP1)
+        low = decide(at_cap, model=Fixed(0.75), config=config)
+        self.assertIs(low.mode, DecisionMode.TOPK)
+        threshold = decide(
+            at_cap, model=Fixed(0.75), config=config, decision_threshold=0.75
+        )
+        self.assertIs(threshold.mode, DecisionMode.TOPK)
+        baseline = decide(at_cap, model=None, config=config)
+        self.assertEqual(baseline.selected_cells, ("B",))
+        below = decide(cell("B", 3.9), model=None, config=config)
+        self.assertEqual(below.selected_cells, ())
+
+    def test_inference_exactly_on_budget_is_accepted(self) -> None:
+        ticks = iter((0.0, 1.0))
+        policy = CandidatePolicy(
+            MarginModel(),
+            PolicyConfig(latency_budget_ms=1000),
+            clock=lambda: next(ticks),
+        )
+        result = policy.decide(CandidateRequest("txn", (cell("B", 9.5),)))
+        self.assertIs(result.mode, DecisionMode.TOP1)
+        self.assertEqual(result.inference_ms, 1000)
+
     def test_ties_do_not_depend_on_input_order(self) -> None:
         for model in (MarginModel(), None):
             with self.subTest(model=model):
@@ -125,8 +166,14 @@ class CandidatePolicyTests(unittest.TestCase):
             CandidateRequest("", (cell("B", 1),))
         with self.assertRaises(ValueError):
             cell("B", 1, age=-1)
+        with self.assertRaises(ValueError):
+            cell("", 1)
+        with self.assertRaises(ValueError):
+            CandidatePolicy(None, PolicyConfig(), decision_threshold=1.1)
         for values in (
+            {"version": ""},
             {"low_confidence": 0.9},
+            {"baseline_margin_db": float("inf")},
             {"max_k": 0},
             {"freshness_ms": float("nan")},
             {"max_target_load": 2},

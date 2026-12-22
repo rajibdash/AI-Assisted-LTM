@@ -177,6 +177,19 @@ void test_recommend_window_improving_trend_increases_urgency() {
     check(has_trend_reason, "an improving trend should be reported in reasons");
 }
 
+void test_recommend_window_degrading_trend_and_high_load_are_explained() {
+    ltm_native::TrajectoryWindow window;
+    window.add_observation({"cell-1", 5.0, 0.8, 0});
+    // An equal sequence_index is allowed; only a decreasing one is rejected.
+    window.add_observation({"cell-2", -3.0, 0.9, 0});
+    const auto result = ltm_native::LtmRecommender().recommend_window(window);
+    const std::vector<std::string> expected = {
+        "neighbor_margin_db_negative", "target_load_high", "margin_trend_degrading",
+        "urgency_below_threshold"};
+    check(!result.recommended, "a weak, loaded, degrading candidate should not be recommended");
+    check(result.reasons == expected, "reasons should explain the degrading, loaded candidate");
+}
+
 void test_recommend_window_uses_latest_observation_cell_id() {
     ltm_native::LtmRecommender recommender;
     ltm_native::TrajectoryWindow window;
@@ -223,6 +236,7 @@ int main() {
     test_recommend_rejects_invalid_observation();
     test_recommend_window_requires_non_empty_window();
     test_recommend_window_improving_trend_increases_urgency();
+    test_recommend_window_degrading_trend_and_high_load_are_explained();
     test_recommend_window_uses_latest_observation_cell_id();
     test_feedback_history_accumulates_records();
     test_model_placement_round_trips_and_has_readable_names();

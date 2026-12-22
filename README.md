@@ -23,6 +23,7 @@ implementation and does not implement or control radio procedures.
 - [Rank candidate cells with the advisory policy](#rank-candidate-cells-with-the-advisory-policy)
 - [Test](#test)
 - [Python↔C++ binding (`ltm_native`)](#pythonc-binding-ltm_native)
+- [Test results](#test-results)
 - [Continuous integration](#continuous-integration)
 - [Presenter deck](#presenter-deck)
 - [Implementation status](#implementation-status)
@@ -59,6 +60,7 @@ scope and why, with exact clause/page references.
 | [Standards handover](docs/AI_ML_LTM_Handover_Context.md) | What TR 38.745 studies, with clause and page references |
 | [Design note](docs/AI_ML_Mobility.md) | Experimental design proposal and MAC CE working note |
 | [Audit and traceability](docs/AUDIT_38745_TRACEABILITY.md) | Which report concepts the code represents |
+| [Test results](docs/TEST_RESULTS.md) | Snapshot of the latest recorded test run |
 | [Presenter deck](docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md) | Marp source for the Rel-20 presentation |
 
 ## Repository layout
@@ -75,7 +77,8 @@ scope and why, with exact clause/page references.
 │   ├── AI_Assisted_LTM_Rel20_Presenter_Edition.md
 │   ├── AI_ML_LTM_Handover_Context.md
 │   ├── AI_ML_Mobility.md
-│   └── AUDIT_38745_TRACEABILITY.md
+│   ├── AUDIT_38745_TRACEABILITY.md
+│   └── TEST_RESULTS.md
 ├── standards/
 │   └── references/
 │       ├── 2506.09502v1.pdf
@@ -112,11 +115,15 @@ scope and why, with exact clause/page references.
 │   ├── policy.py
 │   └── training.py
 ├── tests/
+│   ├── test_cli.py
 │   ├── test_docs.py
 │   ├── test_ltm_agent.py
 │   ├── test_mobility_context.py
 │   ├── test_native_scorer.py
+│   ├── test_parity.py
 │   └── test_policy.py
+├── tools/
+│   └── test_report.py
 ├── LICENSE
 ├── pyproject.toml
 ├── setup.py
@@ -263,6 +270,18 @@ cmake --build native/build
 ctest --test-dir native/build --output-on-failure
 ```
 
+## Test results
+
+The latest recorded run is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md). To
+update it:
+
+```sh
+python -m pip install -e . coverage
+cmake -S native -B native/build
+cmake --build native/build
+python tools/test_report.py
+```
+
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to
@@ -271,7 +290,10 @@ ctest --test-dir native/build --output-on-failure
 - **Lint:** `ruff check .`
 - **Python:** the test suite with and without the native extension, then both
   CLI commands, on Python 3.10–3.13 (Linux) and 3.13 (macOS and Windows).
-- **Native:** the CMake build with warnings as errors, then `ctest`.
+- **Test report and coverage:** shows the test report on the run page, and
+  fails if `ltm_agent` coverage drops below the minimum in `pyproject.toml`.
+- **Native:** the CMake build of every C++ file with warnings as errors, then `ctest`; run once
+  normally and once with memory and undefined-behaviour checks (ASan/UBSan).
 
 ## Presenter deck
 

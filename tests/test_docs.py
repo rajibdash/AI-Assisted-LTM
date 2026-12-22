@@ -54,7 +54,7 @@ class RepositoryLayoutTests(unittest.TestCase):
         for path in listed:
             with self.subTest(path=path):
                 self.assertTrue((ROOT / path).is_file(), "listed but missing")
-        for folder in ("config", "docs", "native", "src", "standards", "tests"):
+        for folder in ("config", "docs", "native", "src", "standards", "tests", "tools"):
             for file in (ROOT / folder).rglob("*"):
                 path = file.relative_to(ROOT)
                 if (

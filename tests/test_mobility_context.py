@@ -59,6 +59,15 @@ class TrajectoryWindowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             window.add_observation(mc.MobilityObservation("cell-2", 1.0, 0.5, 2))
 
+    def test_equal_sequence_index_is_accepted(self) -> None:
+        window = mc.TrajectoryWindow(
+            [
+                mc.MobilityObservation("cell-1", 1.0, 0.1, 2),
+                mc.MobilityObservation("cell-2", 2.0, 0.2, 2),
+            ]
+        )
+        self.assertEqual(len(window), 2)
+
     def test_empty_window_aggregates_raise(self) -> None:
         window = mc.TrajectoryWindow()
         self.assertEqual(len(window), 0)
