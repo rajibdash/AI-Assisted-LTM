@@ -1,3 +1,5 @@
+<div align="center">
+
 # AI-Assisted LTM
 
 [![CI](https://github.com/rajibdash/AI-Assisted-LTM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rajibdash/AI-Assisted-LTM/actions/workflows/ci.yml)
@@ -6,6 +8,8 @@
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 [![3GPP TR 38.745](https://img.shields.io/badge/3GPP-TR%2038.745%20V20.0.0-6f42c1)](https://www.3gpp.org/dynareport/38745.htm)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange)](#implementation-status)
+
+</div>
 
 This repository brings together 3GPP Release 20 standards-study context for
 AI-assisted LTM and a separate, runnable software experiment using synthetic
