@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 import hashlib
 import math
 from collections.abc import Sequence

@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Ergonomic Python wrapper around the `ltm_native` trajectory/recommender
 domain model: `MobilityObservation`, `TrajectoryWindow`, `LtmRecommender`,
 `FeedbackRecord`, `ModelPlacement`, and `CandidateRecommendation`.

@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Tests for the Python<->C++ binding (`ltm_native` + `native_scorer`).
 
 These tests exercise the compiled pybind11 extension through the Python

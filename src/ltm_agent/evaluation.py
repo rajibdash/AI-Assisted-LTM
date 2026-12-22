@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 from collections.abc import Sequence
 from dataclasses import dataclass
 

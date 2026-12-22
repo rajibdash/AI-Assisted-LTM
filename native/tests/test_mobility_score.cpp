@@ -1,3 +1,5 @@
+// Author: Rajib Dash
+
 // Native C++ tests for `ltm_native::HandoverScorer`, runnable without
 // Python or pybind11 via CMake/CTest:
 //

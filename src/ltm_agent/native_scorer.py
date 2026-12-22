@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Thin Python wrapper around the optional `ltm_native` C++ extension.
 
 `ltm_native` (built from `native/`, see `setup.py`) implements a fast

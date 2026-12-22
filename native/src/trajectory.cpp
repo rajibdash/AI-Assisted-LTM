@@ -1,3 +1,5 @@
+// Author: Rajib Dash
+
 #include "ltm_native/trajectory.hpp"
 
 #include <algorithm>

@@ -1,3 +1,5 @@
+// Author: Rajib Dash
+
 // Small, dependency-free C++ component used to demonstrate Python<->C++
 // bindings for this repository.
 //

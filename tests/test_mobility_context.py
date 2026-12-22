@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Tests for the trajectory/recommender domain model
 (`ltm_agent.mobility_context`), covering the pure-Python dataclasses as
 well as the compiled `ltm_native` extension through `LtmRecommender`.

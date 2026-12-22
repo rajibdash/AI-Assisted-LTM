@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 import json
 import math
 from dataclasses import dataclass, field

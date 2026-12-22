@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Check Markdown links and the repository layout shown in the README."""
 
 import re

@@ -1,3 +1,5 @@
+// Author: Rajib Dash
+
 // Native C++ tests for the `ltm_native` trajectory/recommender domain
 // model (`MobilityObservation`, `TrajectoryWindow`, `LtmRecommender`,
 // `FeedbackRecord`). Runnable without Python or pybind11 via CMake/CTest,

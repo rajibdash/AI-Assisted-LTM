@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 from .cli import main
 
 

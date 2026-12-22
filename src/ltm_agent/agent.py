@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 from dataclasses import dataclass
 
 from .config import AgentConfig

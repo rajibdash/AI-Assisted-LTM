@@ -1,3 +1,5 @@
+// Author: Rajib Dash
+
 // Pybind11 bindings that expose the `ltm_native::HandoverScorer` C++ class
 // to Python as the `ltm_native` extension module.
 //

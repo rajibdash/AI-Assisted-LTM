@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Build configuration for the optional `ltm_native` pybind11 extension.
 
 Project metadata (name, version, dependencies, entry points, ...) lives in

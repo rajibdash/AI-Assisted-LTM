@@ -1,3 +1,5 @@
+// Author: Rajib Dash
+
 // Small, dependency-free C++ domain model that extends the two-feature
 // heuristic in `mobility_score.hpp` with a few additional concepts drawn
 // from 3GPP TR 38.745 V20.0.0 ("Study on AI/ML for NG-RAN Phase 3"):

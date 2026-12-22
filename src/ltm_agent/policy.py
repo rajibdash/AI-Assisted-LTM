@@ -1,3 +1,5 @@
+# Author: Rajib Dash
+
 """Policy gate, bounded Top-1/Top-K selection, and deterministic fallback.
 
 Implements, for synthetic inputs only, the runtime policy proposed in
