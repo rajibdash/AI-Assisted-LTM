@@ -1,11 +1,33 @@
 # AI-Assisted LTM
 
+[![CI](https://github.com/rajibdash/AI-Assisted-LTM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rajibdash/AI-Assisted-LTM/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](native/CMakeLists.txt)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+[![3GPP TR 38.745](https://img.shields.io/badge/3GPP-TR%2038.745%20V20.0.0-6f42c1)](standards/references/38745-k00.pdf)
+[![Status: experimental](https://img.shields.io/badge/status-experimental-orange)](#implementation-status)
+
 This repository brings together 3GPP Release 20 standards-study context for
 AI-assisted LTM and a separate, runnable software experiment using synthetic
 data. The experiment provides advisory candidate scoring; it is not a 3GPP
 implementation and does not implement or control radio procedures.
 
-# Viavi in IMC 2026: Showcased
+## Contents
+
+- [Viavi in IMC 2026: Showcased](#viavi-in-imc-2026-showcased)
+- [Standards context](#standards-context)
+- [Documentation](#documentation)
+- [Repository layout](#repository-layout)
+- [Setup](#setup)
+- [Run the local training/inference/evaluation demo](#run-the-local-traininginferenceevaluation-demo)
+- [Rank candidate cells with the advisory policy](#rank-candidate-cells-with-the-advisory-policy)
+- [Test](#test)
+- [Python↔C++ binding (`ltm_native`)](#pythonc-binding-ltm_native)
+- [Continuous integration](#continuous-integration)
+- [Presenter deck](#presenter-deck)
+- [Implementation status](#implementation-status)
+
+## Viavi in IMC 2026: Showcased
 Layer 2 (Data Link / MAC Layer) AI Models for L1/L2 Triggered Mobility (LTM) Optimization: 
 Predictive models that streamline cell handovers based on physical layer RSRP measurements, 
 minimizing latency for mission-critical applications.
@@ -30,36 +52,25 @@ contains proposals that must not be read as normative requirements. The
 these concepts are represented in code, which are intentionally out of
 scope and why, with exact clause/page references.
 
-## Presenter deck
+## Documentation
 
-The repository includes a Marp Markdown source for the Rel-20 technical
-presentation:
-
-- [AI-Assisted LTM Rel-20 — Presenter Edition](docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md)
-
-The source covers the proposed AI/ML-assisted candidate-cell ranking,
-confidence-based Top-1/Top-K preparation policy, CU/L3/MAC/UPC/L1 impacts,
-AI/ML interface contract, MLOps lifecycle, KPI framework, validation matrix,
-and rollout guardrails. It is a design proposal and presentation artifact;
-it does not add a normative 3GPP implementation to this repository.
-
-A `.pptx` export is not committed. To generate one locally, install the Marp
-CLI and run:
-
-```sh
-npm install -g @marp-team/marp-cli
-marp docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md \\
-  --pptx \\
-  -o docs/AI_Assisted_LTM_Rel20_Presenter_Edition.pptx
-```
+| Document | Purpose |
+| --- | --- |
+| [Standards handover](docs/AI_ML_LTM_Handover_Context.md) | What TR 38.745 studies, with clause and page references |
+| [Design note](docs/AI_ML_Mobility.md) | Experimental design proposal and MAC CE working note |
+| [Audit and traceability](docs/AUDIT_38745_TRACEABILITY.md) | Which report concepts the code represents |
+| [Presenter deck](docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md) | Marp source for the Rel-20 presentation |
 
 ## Repository layout
 
 ```text
 .
+├── .github/workflows/
+│   └── ci.yml
 ├── .gitignore
 ├── config/
-│   └── default.json
+│   ├── default.json
+│   └── example_candidates.json
 ├── docs/
 │   ├── AI_Assisted_LTM_Rel20_Presenter_Edition.md
 │   ├── AI_ML_LTM_Handover_Context.md
@@ -67,10 +78,13 @@ marp docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md \\
 │   └── AUDIT_38745_TRACEABILITY.md
 ├── standards/
 │   └── references/
+│       ├── 2506.09502v1.pdf
 │       ├── 38321-j40_MAC Spec.pdf
 │       ├── 38745-k00.pdf
 │       ├── AI_ML_LTM_Handover_Analysis.pdf
 │       ├── Evolution_of_Layer1Layer2-Triggered_Mobility_in_5G.pdf
+│       ├── MTK_Rel18_LTM.pdf
+│       ├── Predictive handover mechanism for seamless mobility in 5G and beyond networks.pdf
 │       └── reducing-handover-interruption-l1l2-triggered-mobility.pdf
 ├── native/
 │   ├── CMakeLists.txt
@@ -95,11 +109,14 @@ marp docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md \\
 │   ├── mobility_context.py
 │   ├── model.py
 │   ├── native_scorer.py
+│   ├── policy.py
 │   └── training.py
 ├── tests/
+│   ├── test_docs.py
 │   ├── test_ltm_agent.py
 │   ├── test_mobility_context.py
-│   └── test_native_scorer.py
+│   ├── test_native_scorer.py
+│   └── test_policy.py
 ├── LICENSE
 ├── pyproject.toml
 ├── setup.py
@@ -126,6 +143,51 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 Installing in editable mode also compiles the `ltm_native` C++ extension
 described below (a C++17 compiler is required; `pybind11` is installed
 automatically as a build dependency).
+
+## Run the local training/inference/evaluation demo
+
+From the repository root, run:
+
+```sh
+ltm-agent demo --config config/default.json
+```
+
+Or, without installing the console command:
+
+```sh
+PYTHONPATH=src python -m ltm_agent demo --config config/default.json
+```
+
+The command generates deterministic toy data from the configured seed, splits
+it into training and test sets, trains a small logistic-regression model,
+reports test accuracy, and emits one advisory recommendation as JSON. Edit
+`config/default.json` to change the sample count, seed, training fraction,
+training settings, or decision threshold. The synthetic labeling rule and
+resulting metrics are for exercising the pipeline only; they are not claims
+about handover or HIT performance. No network, external service, telecom
+simulator, secrets, or radio stack is used.
+
+## Rank candidate cells with the advisory policy
+
+```sh
+ltm-agent decide --config config/default.json --candidates config/example_candidates.json
+```
+
+`src/ltm_agent/policy.py` scores several candidate cells with the trained
+model and applies the runtime policy proposed in the presenter deck:
+
+| Condition | Mode | Selected cells |
+| --- | --- | --- |
+| Best confidence at or above `high_confidence` | `TOP1` | The best cell |
+| Best confidence from `low_confidence` up to `high_confidence` | `TOPK` | At most `max_k` cells |
+| Low confidence, late result, or model failure | `BASELINE` | Strongest neighbour at or above `baseline_margin_db`, if any |
+| All cells stale, or none within the load cap | `BASELINE` | None |
+
+Stale and overloaded cells are removed before scoring. Each JSON decision
+carries the schema, model, and policy versions, the `hoTxnId`, a reason code,
+and the measured inference time. The limits are in the `policy` section of
+`config/default.json`; like the rest of the experiment, they are project
+choices, not 3GPP values.
 
 ## Test
 
@@ -201,25 +263,53 @@ cmake --build native/build
 ctest --test-dir native/build --output-on-failure
 ```
 
-## Run the local training/inference/evaluation demo
+## Continuous integration
 
-From the repository root, run:
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to
+`main` and on pull requests:
+
+- **Lint:** `ruff check .`
+- **Python:** the test suite with and without the native extension, then both
+  CLI commands, on Python 3.10–3.13 (Linux) and 3.13 (macOS and Windows).
+- **Native:** the CMake build with warnings as errors, then `ctest`.
+
+## Presenter deck
+
+The repository includes a Marp Markdown source for the Rel-20 technical
+presentation:
+
+- [AI-Assisted LTM Rel-20 — Presenter Edition](docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md)
+
+The source covers the proposed AI/ML-assisted candidate-cell ranking,
+confidence-based Top-1/Top-K preparation policy, CU/L3/MAC/UPC/L1 impacts,
+AI/ML interface contract, MLOps lifecycle, KPI framework, validation matrix,
+and rollout guardrails. It is a design proposal and presentation artifact;
+it does not add a normative 3GPP implementation to this repository.
+
+A `.pptx` export is not committed. To generate one locally, install the Marp
+CLI and run:
 
 ```sh
-ltm-agent demo --config config/default.json
+npm install -g @marp-team/marp-cli
+marp docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md \
+  --pptx \
+  -o docs/AI_Assisted_LTM_Rel20_Presenter_Edition.pptx
 ```
 
-Or, without installing the console command:
+## Implementation status
 
-```sh
-PYTHONPATH=src python -m ltm_agent demo --config config/default.json
-```
+The checklists in the [presenter deck](docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md)
+and the [design note](docs/AI_ML_Mobility.md) describe a full deployment, so
+they stay unticked. This is what the synthetic experiment covers:
 
-The command generates deterministic toy data from the configured seed, splits
-it into training and test sets, trains a small logistic-regression model,
-reports test accuracy, and emits one advisory recommendation as JSON. Edit
-`config/default.json` to change the sample count, seed, training fraction,
-training settings, or decision threshold. The synthetic labeling rule and
-resulting metrics are for exercising the pipeline only; they are not claims
-about handover or HIT performance. No network, external service, telecom
-simulator, secrets, or radio stack is used.
+| Checklist topic | Status here |
+| --- | --- |
+| Confidence, freshness, and load gates; configurable thresholds | Implemented |
+| Deterministic fallback and reason codes | Implemented |
+| Bounded Top-1/Top-K candidate ranking | Implemented |
+| Versioned request/response, `hoTxnId`, model and policy versions | Implemented |
+| Inference deadline | Partial: late results are discarded, but a running call is not cancelled |
+| Outcome telemetry | Partial: in-memory feedback history only |
+| CU state machine, circuit breaker, shadow/canary/rollback | Not implemented |
+| F1/Xn, MAC, UPC, and L1 integration; beams and TA | Out of scope |
+| Live KPIs, field validation, reviews, and approvals | Need a real deployment and its owners |

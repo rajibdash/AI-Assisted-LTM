@@ -1,5 +1,7 @@
 # Audit: code vs. 3GPP TR 38.745 V20.0.0
 
+**Navigation:** [Repository README](../README.md) · [Standards handover](AI_ML_LTM_Handover_Context.md) · [Design note](AI_ML_Mobility.md) · [Presenter deck](AI_Assisted_LTM_Rel20_Presenter_Edition.md)
+
 **Source:** [`standards/references/38745-k00.pdf`](../standards/references/38745-k00.pdf)
 (3GPP TR 38.745 V20.0.0, *Study on AI/ML for NG-RAN Phase 3*, Release 20,
 March 2026). Page numbers below are the printed 3GPP page numbers (as shown
@@ -9,6 +11,15 @@ in the PDF footer), not PDF viewer page indices.
 part of TR 38.745. It records which study concepts this repository's
 synthetic experiment represents in code, which it intentionally omits, and
 why. It supersedes no normative text and creates no normative requirement.
+
+## Contents
+
+- [Why this note exists](#why-this-note-exists)
+- [Report concepts represented in code](#report-concepts-represented-in-code)
+- [Explicitly out of scope (and why)](#explicitly-out-of-scope-and-why)
+- [Mandatory warnings](#mandatory-warnings)
+- [Where this fits in the repository](#where-this-fits-in-the-repository)
+- [Addendum: ranked candidate lists](#addendum-ranked-candidate-lists)
 
 ## Why this note exists
 
@@ -94,3 +105,13 @@ section-by-section standards handover, and
 [`AI_ML_Mobility.md`](AI_ML_Mobility.md) for the longer engineering design
 proposal that originally motivated these use cases (read as design
 material, not normative text).
+
+## Addendum: ranked candidate lists
+
+The "Ranked/multi-candidate cell lists" item above predates
+`src/ltm_agent/policy.py`. `CandidatePolicy` now returns a per-cell ranked
+list and a bounded Top-1/Top-K selection for the candidate output data in
+clauses 4.1.2.3 (p. 6) and 4.2.2.3 (p. 7). The native
+`CandidateRecommendation` still returns one cell per call. Ranking,
+confidence, thresholds, and reason codes remain project choices, and the
+other out-of-scope items are unchanged.

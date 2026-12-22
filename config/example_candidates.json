@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "hoTxnId": "example-txn-1",
+  "candidateCells": [
+    {"cell": "cell-B", "neighborMarginDb": 6.0, "targetLoad": 0.4, "ageMs": 40},
+    {"cell": "cell-C", "neighborMarginDb": 5.5, "targetLoad": 0.35, "ageMs": 60},
+    {"cell": "cell-D", "neighborMarginDb": 11.0, "targetLoad": 0.95, "ageMs": 40},
+    {"cell": "cell-E", "neighborMarginDb": 9.0, "targetLoad": 0.2, "ageMs": 900}
+  ]
+}

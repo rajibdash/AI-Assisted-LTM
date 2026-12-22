@@ -1,3 +1,4 @@
+import hashlib
 import math
 from collections.abc import Sequence
 
@@ -43,6 +44,12 @@ class LogisticRegression:
             ]
             self.bias -= scale * bias_gradient
         return self
+
+    @property
+    def version(self) -> str:
+        """Identifier derived from the parameters, for decision traceability."""
+        parameters = repr((self.weights, self.bias)).encode("ascii")
+        return "synthetic-lr-" + hashlib.sha256(parameters).hexdigest()[:12]
 
     def predict_probability(self, features: MobilityFeatures) -> float:
         values = features.as_tuple()

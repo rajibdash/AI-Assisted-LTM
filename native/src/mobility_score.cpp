@@ -28,7 +28,13 @@ double sigmoid(double logit) {
 }  // namespace
 
 HandoverScorer::HandoverScorer(double margin_weight, double load_weight, double bias)
-    : margin_weight_(margin_weight), load_weight_(load_weight), bias_(bias) {}
+    : margin_weight_(margin_weight), load_weight_(load_weight), bias_(bias) {
+    // The clamp in `sigmoid` would turn a NaN logit into a near-certain
+    // recommendation, so reject non-finite parameters up front.
+    if (!std::isfinite(margin_weight) || !std::isfinite(load_weight) || !std::isfinite(bias)) {
+        throw std::invalid_argument("margin_weight, load_weight and bias must be finite");
+    }
+}
 
 double HandoverScorer::score(double neighbor_margin_db, double target_load) const {
     validate_features(neighbor_margin_db, target_load);

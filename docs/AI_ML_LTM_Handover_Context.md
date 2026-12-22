@@ -1,5 +1,14 @@
 # Release 20 AI/ML-assisted LTM: standards handover
 
+**Navigation:** [Repository README](../README.md) · [Design note](AI_ML_Mobility.md) · [Audit and traceability](AUDIT_38745_TRACEABILITY.md) · [Presenter deck](AI_Assisted_LTM_Rel20_Presenter_Edition.md)
+
+## Contents
+
+- [Status and source](#status-and-source)
+- [What the report studies](#what-the-report-studies)
+- [Boundaries: study facts versus implementation proposals](#boundaries-study-facts-versus-implementation-proposals)
+- [Experimental implementation in this repository](#experimental-implementation-in-this-repository)
+
 ## Status and source
 
 This handover summarizes the study in [3GPP TR 38.745 V20.0.0, *Study on

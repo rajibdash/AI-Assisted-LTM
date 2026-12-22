@@ -12,6 +12,7 @@
 
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
@@ -108,6 +109,21 @@ void test_custom_weights_change_the_score() {
     check(std::fabs(default_score - aggressive_score) > 1e-6, "different weights should yield different scores");
 }
 
+void test_constructor_rejects_non_finite_parameters() {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    const double cases[][3] = {{nan, 5.0, -2.0}, {0.35, inf, -2.0}, {0.35, 5.0, nan}};
+    for (const auto &parameters : cases) {
+        bool threw = false;
+        try {
+            ltm_native::HandoverScorer scorer(parameters[0], parameters[1], parameters[2]);
+        } catch (const std::invalid_argument &) {
+            threw = true;
+        }
+        check(threw, "constructor should reject non-finite parameters");
+    }
+}
+
 void test_score_is_deterministic() {
     ltm_native::HandoverScorer scorer;
     check_close(scorer.score(3.0, 0.3), scorer.score(3.0, 0.3), "score should be deterministic for identical inputs");
@@ -124,6 +140,7 @@ int main() {
     test_evaluate_applies_threshold();
     test_evaluate_rejects_invalid_threshold();
     test_custom_weights_change_the_score();
+    test_constructor_rejects_non_finite_parameters();
     test_score_is_deterministic();
 
     if (failures == 0) {

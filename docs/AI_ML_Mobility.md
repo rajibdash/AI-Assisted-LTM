@@ -1,5 +1,7 @@
 # AI/ML-Assisted Mobility Design for NG-RAN (LTM Handover - Intra-CU/gNB and Inter-CU/gNB improvement)
 
+**Navigation:** [Repository README](../README.md) · [Standards handover](AI_ML_LTM_Handover_Context.md) · [Audit and traceability](AUDIT_38745_TRACEABILITY.md) · [Presenter deck](AI_Assisted_LTM_Rel20_Presenter_Edition.md)
+
 **Source baseline:** 3GPP TR 38.745 V20.0.0 (Release 20, March 2026)
 
 **Status:** This is an engineering proposal based on a study report, not a 3GPP specification or an implementation requirement. TR 38.745 recommends the use cases for Rel-20 normative work; its candidate solutions and information are not, by themselves, normative. Exact procedures, information elements, timers, fallback rules, and model-management requirements remain subject to specification.
@@ -12,21 +14,22 @@ It also now captures a focused reference note for the MAC specification so the r
 
 ## Table of Contents
 
-1. Scope
-2. References
-3. Terms, Symbols, and Abbreviations
-4. System Context and Design Principles
-5. Multi-hop UE Trajectory
-6. AI/ML-Assisted Intra-CU LTM
-7. AI/ML-Assisted Inter-CU LTM
-8. End-to-End AI/ML Lifecycle
-9. Interface and Data Design
-10. Resilience, Security, and Observability
-11. Verification and Validation
-12. Normative Work Items and Implementation Checklist
-13. MAC CE Cell Switch Command Reference
-14. Conclusion
-15. Annex A — Change History
+1. [Scope](#1-scope)
+2. [References](#2-references)
+3. [Terms, Symbols, and Abbreviations](#3-terms-symbols-and-abbreviations)
+4. [System Context and Design Principles](#4-system-context-and-design-principles)
+5. [Multi-hop UE Trajectory](#5-multi-hop-ue-trajectory)
+6. [AI/ML-Assisted Intra-CU LTM](#6-aiml-assisted-intra-cu-ltm)
+7. [AI/ML-Assisted Inter-CU LTM](#7-aiml-assisted-inter-cu-ltm)
+8. [End-to-End AI/ML Lifecycle](#8-end-to-end-aiml-lifecycle)
+9. [Interface and Data Design](#9-interface-and-data-design)
+10. [Resilience, Security, and Observability](#10-resilience-security-and-observability)
+11. [Verification and Validation](#11-verification-and-validation)
+12. [Normative Work Items and Implementation Checklist](#12-normative-work-items-and-implementation-checklist)
+13. [MAC CE Cell Switch Command Reference](#13-mac-ce-cell-switch-command-reference)
+14. [Conclusion](#14-conclusion)
+15. [Annex A — Change History](#15-annex-a--change-history)
+16. [References](#16-references)
 
 ## 1. Scope
 

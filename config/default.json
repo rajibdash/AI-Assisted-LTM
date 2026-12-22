@@ -4,5 +4,16 @@
   "train_fraction": 0.8,
   "epochs": 800,
   "learning_rate": 0.1,
-  "decision_threshold": 0.5
+  "decision_threshold": 0.5,
+  "policy": {
+    "version": "1.0",
+    "high_confidence": 0.8,
+    "low_confidence": 0.4,
+    "max_k": 2,
+    "freshness_ms": 200,
+    "latency_budget_ms": 20,
+    "validity_ms": 50,
+    "max_target_load": 0.9,
+    "baseline_margin_db": 3.0
+  }
 }

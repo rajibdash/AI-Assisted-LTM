@@ -71,6 +71,13 @@ class NativeScorerTests(unittest.TestCase):
         )
         self.assertAlmostEqual(result.urgency, 0.5, places=6)
 
+    def test_non_finite_weights_are_rejected(self) -> None:
+        for name in ("margin_weight", "load_weight", "bias"):
+            for value in (float("nan"), float("inf")):
+                with self.subTest(name=name, value=value):
+                    with self.assertRaises(ValueError):
+                        ltm_native.HandoverScorer(**{name: value})
+
     def test_native_validate_features_matches_python_validation(self) -> None:
         with self.assertRaises(ValueError):
             ltm_native.validate_features(float("nan"), 0.5)

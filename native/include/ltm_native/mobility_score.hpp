@@ -43,6 +43,7 @@ struct HandoverScore {
 // `ltm_agent.data.synthetic_examples`.
 class HandoverScorer {
 public:
+    // Throws `std::invalid_argument` if any parameter is not finite.
     explicit HandoverScorer(double margin_weight = 0.35,
                              double load_weight = 5.0,
                              double bias = -2.0);
