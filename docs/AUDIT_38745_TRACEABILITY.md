@@ -2,7 +2,7 @@
 
 **Navigation:** [Repository README](../README.md) · [Standards handover](AI_ML_LTM_Handover_Context.md) · [Design note](AI_ML_Mobility.md) · [Presenter deck](AI_Assisted_LTM_Rel20_Presenter_Edition.md)
 
-**Source:** [`standards/references/38745-k00.pdf`](../standards/references/38745-k00.pdf)
+**Source:** [3GPP TR 38.745](https://www.3gpp.org/dynareport/38745.htm)
 (3GPP TR 38.745 V20.0.0, *Study on AI/ML for NG-RAN Phase 3*, Release 20,
 March 2026). Page numbers below are the printed 3GPP page numbers (as shown
 in the PDF footer), not PDF viewer page indices.

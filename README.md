@@ -4,7 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](native/CMakeLists.txt)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
-[![3GPP TR 38.745](https://img.shields.io/badge/3GPP-TR%2038.745%20V20.0.0-6f42c1)](standards/references/38745-k00.pdf)
+[![3GPP TR 38.745](https://img.shields.io/badge/3GPP-TR%2038.745%20V20.0.0-6f42c1)](https://www.3gpp.org/dynareport/38745.htm)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange)](#implementation-status)
 
 This repository brings together 3GPP Release 20 standards-study context for
@@ -37,7 +37,7 @@ minimizing latency for mission-critical applications.
 
 ## Standards context
 
-The source is [3GPP TR 38.745 V20.0.0 (March 2026)](standards/references/38745-k00.pdf).
+The source is [3GPP TR 38.745 V20.0.0 (March 2026)](https://www.3gpp.org/dynareport/38745.htm).
 It is a study report, not an implementation specification: the cover states
 that it has not been approved for implementation. Clause 5 identifies
 multi-hop UE trajectory, AI/ML-assisted intra-CU LTM, and AI/ML-assisted
@@ -63,6 +63,7 @@ scope and why, with exact clause/page references.
 | [Design note](docs/AI_ML_Mobility.md) | Experimental design proposal and MAC CE working note |
 | [Audit and traceability](docs/AUDIT_38745_TRACEABILITY.md) | Which report concepts the code represents |
 | [Test results](docs/TEST_RESULTS.md) | Snapshot of the latest recorded test run |
+| [References](standards/references/README.md) | Official links to the specifications, papers, and articles |
 | [Presenter deck](docs/AI_Assisted_LTM_Rel20_Presenter_Edition.md) | Marp source for the Rel-20 presentation |
 
 ## Repository layout
@@ -83,14 +84,8 @@ scope and why, with exact clause/page references.
 │   └── TEST_RESULTS.md
 ├── standards/
 │   └── references/
-│       ├── 2506.09502v1.pdf
-│       ├── 38321-j40_MAC Spec.pdf
-│       ├── 38745-k00.pdf
 │       ├── AI_ML_LTM_Handover_Analysis.pdf
-│       ├── Evolution_of_Layer1Layer2-Triggered_Mobility_in_5G.pdf
-│       ├── MTK_Rel18_LTM.pdf
-│       ├── Predictive handover mechanism for seamless mobility in 5G and beyond networks.pdf
-│       └── reducing-handover-interruption-l1l2-triggered-mobility.pdf
+│       └── README.md
 ├── native/
 │   ├── CMakeLists.txt
 │   ├── include/ltm_native/
@@ -132,7 +127,7 @@ scope and why, with exact clause/page references.
 └── README.md
 ```
 
-The PDFs are retained as source/reference artifacts. The Python package is an
+Source documents are linked from [standards/references](standards/references/README.md). The Python package is an
 isolated experiment; synthetic features and labels are illustrative project
 choices, not standardized inputs or evidence of radio performance.
 
@@ -348,8 +343,8 @@ they stay unticked. This is what the synthetic experiment covers:
   illustrative. They are not evidence of real handover or network performance.
 - **Advisory output only.** Check any recommendation independently before
   relying on it.
-- **Third-party material.** The documents in `standards/references/`, and any
-  company names and trademarks mentioned here, belong to their respective
+- **Third-party material.** The documents linked from
+  [standards/references](standards/references/README.md), and any company names and trademarks mentioned here, belong to their respective
   owners. For normative requirements, use the official 3GPP publications.
 - **No warranty.** The software is provided without warranty, as set out in
   sections 15 and 16 of the [license](LICENSE).
@@ -363,5 +358,5 @@ you must do so under the same license and make the source code available. The
 [LICENSE](LICENSE) file has the full terms and takes precedence over this
 summary.
 
-The third-party documents in `standards/references/` are not covered by this
+Third-party documents linked from this repository are not covered by this
 license and remain under their owners' terms.

@@ -13,7 +13,7 @@
 
 This handover summarizes the study in [3GPP TR 38.745 V20.0.0, *Study on
 Artificial Intelligence (AI)/Machine Learning (ML) for NG-RAN Phase 3*,
-Release 20 (March 2026)](../standards/references/38745-k00.pdf). Page references
+Release 20 (March 2026)](https://www.3gpp.org/dynareport/38745.htm). Page references
 below are the printed 3GPP page numbers.
 
 TR 38.745 is a **technical report**, not an implementation specification. Its

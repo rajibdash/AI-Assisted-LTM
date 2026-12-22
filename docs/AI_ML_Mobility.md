@@ -43,11 +43,11 @@ This design preserves existing LTM control procedures and introduces AI/ML as an
 
 ## 2. References
 
-1. [3GPP TR 38.745 V20.0.0, *Study on Artificial Intelligence (AI)/Machine Learning (ML) for NG-RAN Phase 3*, Release 20 (March 2026)](../standards/references/38745-k00.pdf).
+1. [3GPP TR 38.745 V20.0.0, *Study on Artificial Intelligence (AI)/Machine Learning (ML) for NG-RAN Phase 3*, Release 20 (March 2026)](https://www.3gpp.org/dynareport/38745.htm).
 2. 3GPP TR 21.905, *Vocabulary for 3GPP Specifications*.
 3. 3GPP TS 38.300, *NR; NR and NG-RAN Overall Description*.
 4. 3GPP TS 38.401, *NG-RAN; Architecture Description*.
-5. [38321-j40_MAC Spec.pdf](../standards/references/38321-j40_MAC%20Spec.pdf).
+5. [3GPP TS 38.321 V19.4.0, *NR; Medium Access Control (MAC) protocol specification*](https://www.3gpp.org/dynareport/38321.htm).
 
 References are specific or non-specific as defined by 3GPP drafting practice. A non-specific 3GPP reference resolves to the latest version in the same Release as this design baseline.
 
@@ -447,7 +447,7 @@ flowchart TD
 
 ## 13. MAC CE Cell Switch Command Reference
 
-This repository also retains a MAC specification artifact. The PDF itself is not machine-readable in this workspace, so the section below is written as a **working note** for repository readers. It is intentionally non-normative and should be verified against the official 3GPP TS 38.321 text before being used for implementation.
+This repository also references the MAC specification (see [References](../standards/references/README.md)). The section below is written as a **working note** for repository readers. It is intentionally non-normative and should be verified against the official 3GPP TS 38.321 text before being used for implementation.
 
 ### 13.1 What the Cell Switch MAC CE does
 
